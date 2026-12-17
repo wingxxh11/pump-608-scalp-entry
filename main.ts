@@ -45,7 +45,15 @@ const MIN_REAL_SOL = knob('MIN_REAL', 16);
 const MIN_BUY_SHARE = knob('MIN_SHARE', 0.7);
 const MOM_LO = knob('MOM_LO', 1.5);
 const MOM_HI = knob('MOM_HI', 6.0);
-const STAKE_FRAC = knob('STAKE_FRAC', 0.0095);
+// Stake sits at the harness cap (1% of real reserve): the prize race pays
+// only the top ten with net PnL above zero, so for the same trade set a
+// larger stake scales a winning window up and a losing window is already
+// ineligible either way. Measured on the dev replay 2026-12-17, moving
+// 0.0095 -> 0.01 kept the identical 67 round trips and lifted net PnL
+// +1.2131 -> +1.2768 SOL with fee-doubled PnL and leave-one-out floors
+// rising too; 0.011 graded identical, so the cap binds and this is a
+// plateau, not a tuned spike.
+const STAKE_FRAC = knob('STAKE_FRAC', 0.01);
 // Exit levels are plateau centres from the dev replay, not the single
 // best cell: stops from 0.80 to 0.86 all cleared +1.20 SOL with the
 // top-3 coins removed still positive, so 0.84 ships; take-profit 1.18
